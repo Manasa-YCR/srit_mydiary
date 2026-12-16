@@ -1,0 +1,22 @@
+{% extends "diary/base.html" %}
+
+{% block title %}{{ entry.title }} | MyDaily{% endblock %}
+
+{% block content %}
+    <section class="page-section page-shell detail-layout">
+        <a class="back-link" href="{% url 'diary:entry_list' %}"><span aria-hidden="true">&larr;</span> Back to memories</a>
+        <article class="detail-paper">
+            <div class="detail-topline">
+                <span class="memory-date">{{ entry.created_at|date:"l, F j, Y" }}</span>
+                <span class="mood-pill">{{ entry.get_mood_display }}</span>
+            </div>
+            <h1 class="detail-title">{{ entry.title }}</h1>
+            <div class="detail-content">{{ entry.content|linebreaks }}</div>
+            <div class="detail-updated">Last tended to {{ entry.updated_at|date:"F j, Y, g:i a" }}</div>
+        </article>
+        <div class="detail-actions">
+            <a class="button button-soft" href="{% url 'diary:entry_update' entry.pk %}">Edit this entry</a>
+            <a class="button button-outline" href="{% url 'diary:entry_delete' entry.pk %}">Delete</a>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "diary/base.html" %}
+
+{% block title %}Your dashboard | MyDaily{% endblock %}
+
+{% block content %}
+    <section class="page-section page-shell dashboard-wrap">
+        <div class="dashboard-heading">
+            <div>
+                <p class="eyebrow">A moment for yourself</p>
+                <h1>Welcome back, {{ user.first_name|default:user.username }}.</h1>
+                <p class="page-subtitle">How are you feeling today?</p>
+            </div>
+            <div class="today-card">
+                <span class="today-label">TODAY IS</span>
+                <strong>{{ today|date:"l" }}</strong>
+                <span>{{ today|date:"F j, Y" }}</span>
+            </div>
+        </div>
+
+        <div class="dashboard-stats">
+            <article class="stat-card stat-card-count">
+                <span class="stat-label">YOUR PAGES</span>
+                <strong>{{ entry_count }}</strong>
+                <p>{% if entry_count == 1 %}one moment saved{% else %}moments saved in your diary{% endif %}</p>
+            </article>
+            <article class="stat-card stat-card-prompt">
+                <span class="stat-label">A GENTLE REMINDER</span>
+                <h2>You don't have to have it all figured out.</h2>
+                <p>Sometimes writing is just a way to listen to yourself.</p>
+                <a class="text-link" href="{% url 'diary:entry_create' %}">Write a little <span aria-hidden="true">&rarr;</span></a>
+            </article>
+        </div>
+
+        <section class="dashboard-recent">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Little things worth keeping</p>
+                    <h2>Recently written</h2>
+                </div>
+                <a class="text-link" href="{% url 'diary:entry_list' %}">See all memories <span aria-hidden="true">&rarr;</span></a>
+            </div>
+
+            {% if recent_entries %}
+                <div class="memory-grid dashboard-memory-grid">
+                    {% for entry in recent_entries %}
+                        <article class="memory-card">
+                            <div class="memory-card-top">
+                                <span class="memory-date">{{ entry.created_at|date:"F j, Y" }}</span>
+                                <span class="mood-pill">{{ entry.get_mood_display }}</span>
+                            </div>
+                            <h2><a href="{% url 'diary:entry_detail' entry.pk %}">{{ entry.title }}</a></h2>
+                            <p class="memory-excerpt">{{ entry.content|truncatechars:105 }}</p>
+                            <div class="memory-card-bottom">
+                                <a class="text-link" href="{% url 'diary:entry_detail' entry.pk %}">Read this page <span aria-hidden="true">&rarr;</span></a>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state empty-state-compact">
+                    <span class="empty-state-mark" aria-hidden="true">&hearts;</span>
+                    <h2>Your first page is waiting</h2>
+                    <p>Start with one small thing you would like to remember.</p>
+                    <a class="button button-primary" href="{% url 'diary:entry_create' %}">Write your first entry</a>
+                </div>
+            {% endif %}
+        </section>
+    </section>
+{% endblock %}

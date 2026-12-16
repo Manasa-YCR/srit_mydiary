@@ -1,0 +1,22 @@
+{% extends "diary/base.html" %}
+
+{% block title %}Log in | MyDaily{% endblock %}
+
+{% block content %}
+    <section class="page-section page-shell auth-layout">
+        <div class="auth-card">
+            <p class="eyebrow">Welcome back</p>
+            <h1>Your pages are waiting.</h1>
+            {% if form.errors %}
+                <p class="field-error">Your username or password was not correct. Please try again.</p>
+            {% endif %}
+            <form method="post" class="diary-form">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <input type="hidden" name="next" value="{{ next }}">
+                <button class="button button-primary button-large" type="submit">Log in to MyDaily</button>
+            </form>
+            <a class="text-link auth-home-link" href="{% url 'diary:home' %}">Back to home</a>
+        </div>
+    </section>
+{% endblock %}
